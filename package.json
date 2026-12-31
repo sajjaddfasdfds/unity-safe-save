@@ -1,0 +1,8 @@
+{
+  "name": "com.sajjaddfasdfds.safesave",
+  "version": "0.1.0",
+  "displayName": "Safe Save",
+  "description": "Small save system for Unity with a backup and damaged-file detection.",
+  "unity": "2021.3",
+  "license": "MIT"
+}
