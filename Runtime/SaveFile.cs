@@ -46,9 +46,11 @@ namespace SafeSave
 
         public static void Delete(string path)
         {
-            File.Delete(path + TempSuffix);
-            File.Delete(path + BackupSuffix);
-            File.Delete(path);
+            // File.Delete throws if the folder does not exist yet.
+            foreach (string file in new[] { path + TempSuffix, path + BackupSuffix, path })
+            {
+                if (File.Exists(file)) File.Delete(file);
+            }
         }
 
         static bool TryReadOne(string path, out string content)
